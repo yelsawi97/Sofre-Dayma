@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sofre Dayma · Letters received</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#EFE8DE;--card:#F8F3EC;--ink:#3D291D;--muted:#7A5A4A;--wine:#562122;--gold:#A8895A;--line:#E2D6C6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-weight:300}
+.wrap{max-width:960px;margin:0 auto;padding:48px 24px 80px}
+.eyebrow{font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+h1{font-family:Fraunces,serif;font-weight:300;font-style:italic;font-size:44px;margin:0 0 28px;color:var(--wine)}
+form{display:flex;gap:12px;flex-wrap:wrap;max-width:460px}
+input{flex:1 1 220px;min-height:46px;padding:10px 14px;border:1px solid var(--line);background:#fff;font:inherit;font-size:16px;color:var(--ink);border-radius:2px}
+button{min-height:46px;padding:10px 22px;border:0;background:var(--wine);color:#F3E7CF;font:inherit;font-size:12px;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;border-radius:1px}
+button.ghost{background:transparent;color:var(--wine);border:1px solid var(--line)}
+.msg{margin:16px 0;color:var(--muted)}
+.filters{display:flex;gap:8px;margin:8px 0 22px;flex-wrap:wrap}
+.filters button{min-height:36px;padding:6px 16px;font-size:11px}
+.filters button[aria-pressed="false"]{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.item{background:var(--card);border:1px solid var(--line);margin:0 0 14px;border-radius:2px}
+.item summary{list-style:none;cursor:pointer;padding:18px 22px;display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+.item summary::-webkit-details-marker{display:none}
+.who{font-family:Fraunces,serif;font-size:22px;font-weight:400}
+.meta{font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.tag{display:inline-block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-right:10px}
+.body{padding:0 22px 20px;border-top:1px solid var(--line)}
+dl{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:8px 18px;margin:18px 0}
+dt{color:var(--muted);font-size:13px}
+dd{margin:0;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:600px){dl{grid-template-columns:1fr}dt{margin-top:8px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">Sofre Dayma · private</p>
+  <h1>Letters received</h1>
+  <form id="login">
+    <label for="pw" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Password" required>
+    <button type="submit">Open</button>
+  </form>
+  <p class="msg" id="msg" role="status"></p>
+  <div id="filters" class="filters" hidden>
+    <button type="button" data-k="all" aria-pressed="true">All</button>
+    <button type="button" data-k="wedding" aria-pressed="false">Weddings</button>
+    <button type="button" data-k="event" aria-pressed="false">Events</button>
+    <button type="button" class="ghost" id="dl">Download all</button>
+  </div>
+  <div id="list"></div>
+</main>
+<script>
+(function(){
+  var data = [], filter = 'all', pw = '';
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function label(k){ return String(k).replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./, function(c){ return c.toUpperCase(); }); }
+  function show(v){
+    if (v == null || v === '') return '';
+    if (Array.isArray(v)) return v.map(show).filter(Boolean).join(', ');
+    if (typeof v === 'object') return Object.keys(v).map(function(k){ var s = show(v[k]); return s ? label(k)+': '+s : ''; }).filter(Boolean).join('\n');
+    if (v === true) return 'Yes'; if (v === false) return 'No';
+    return String(v);
+  }
+  function when(s){ try { return new Date(s).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}); } catch(e){ return s || ''; } }
+  function render(){
+    var rows = data.filter(function(j){ return filter === 'all' || j.kind === filter; });
+    if (!rows.length){ $('list').innerHTML = '<p class="msg">No letters yet.</p>'; return; }
+    $('list').innerHTML = rows.map(function(j, i){
+      var a = j.answers || {};
+      var fields = Object.keys(a).map(function(k){ var s = show(a[k]); return s ? '<dt>'+esc(label(k))+'</dt><dd>'+esc(s)+'</dd>' : ''; }).join('');
+      return '<details class="item"><summary><span><span class="tag">'+(j.kind === 'event' ? 'Event' : 'Wedding')+'</span><span class="who">'+esc(j.couple || 'Unnamed')+'</span></span>'+
+        '<span class="meta">'+esc(j.status || '')+' · '+esc(when(j.updatedAt || j.receivedAt))+'</span></summary>'+
+        '<div class="body"><dl>'+(fields || '<dt>Answers</dt><dd>None yet</dd>')+'</dl>'+
+        '<div class="actions"><button type="button" class="ghost" data-one="'+data.indexOf(j)+'">Download this letter</button></div></div></details>';
+    }).join('');
+  }
+  function download(obj, name){
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], {type:'application/json'}));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  }
+  $('login').addEventListener('submit', function(e){
+    e.preventDefault(); pw = $('pw').value; $('msg').textContent = 'Opening…';
+    fetch('/api/admin', {headers:{'x-admin-password': pw}, cache:'no-store'}).then(function(r){
+      if (r.status === 401) throw new Error('That password is not right.');
+      if (!r.ok) return r.text().then(function(t){ throw new Error(t || 'Could not load the letters.'); });
+      return r.json();
+    }).then(function(list){
+      data = list; $('msg').textContent = list.length + (list.length === 1 ? ' letter' : ' letters');
+      $('login').hidden = true; $('filters').hidden = false; render();
+    }).catch(function(err){ $('msg').textContent = err.message; });
+  });
+  $('filters').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-k]'); if (!b) return;
+    filter = b.dataset.k;
+    [].forEach.call(document.querySelectorAll('#filters button[data-k]'), function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    render();
+  });
+  $('dl').addEventListener('click', function(){ download(data, 'sofre-dayma-letters.json'); });
+  $('list').addEventListener('click', function(e){
+    var b = e.target.closest('[data-one]'); if (!b) return;
+    var j = data[+b.dataset.one]; download(j, 'letter-'+(j.id || 'unnamed')+'.json');
+  });
+})();
+</script>
+</body>
+</html>

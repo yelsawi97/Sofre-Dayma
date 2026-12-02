@@ -813,6 +813,49 @@ window.claude={use:function(){return Promise.resolve(db);}};})();
 </script>
 <meta name="theme-color" content="#EFE8DE">
 <link rel="icon" type="image/png" href="/favicon.png">
+
+<style id="sd-mobile">
+/* ---- iPhone: the letter stands upright ---- */
+@media (max-width:700px) and (orientation:portrait){
+  body.letter{--cw:calc(100vw - 32px);--hc:calc(var(--cw) * 1.62)}
+  body.letter main{padding:14px 16px 40px!important}
+  body.letter .card.invite.wide .fields.two{display:grid!important;grid-template-columns:1fr!important;gap:14px!important}
+  body.letter .card.invite.wide .fields input,body.letter .card.invite.wide .fields textarea{width:100%!important;max-width:100%!important;box-sizing:border-box}
+  body.letter .card.invite.wide .fields.names label.f::after{display:none!important}
+  body.letter .card.invite.wide .inv.land{display:flex!important;flex-direction:column;justify-content:flex-start;gap:calc(var(--cw)*.03)!important;
+    padding:calc(var(--cw)*.2) calc(var(--cw)*.13) calc(var(--cw)*.24)!important;text-align:center}
+  body.letter .card.invite.wide .qhead{flex:none}
+  body.letter .card.invite.wide .qside{flex:1 1 auto;min-height:0;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;display:block!important;text-align:left;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:6px}
+  .sd-early{gap:8px 10px;margin-top:14px}
+  .sd-early button{font-size:10px;letter-spacing:.18em;padding:8px 12px}
+  body.letter .card.invite.wide .qsum{display:none!important}
+  body.letter .card.invite.wide .q{font-size:calc(var(--cw)*.066)!important}
+  body.letter .card.invite.wide .eyebrow{font-size:max(9px,calc(var(--cw)*.026))!important}
+  body.letter .card.invite.wide .hint{font-size:calc(var(--cw)*.036)!important}
+  body.letter .card.invite.wide .yn button{font-size:calc(var(--cw)*.042)!important}
+  body.letter .card.invite.wide .dish .dn{font-size:max(11px,calc(var(--cw)*.034))!important}
+  body.letter .card.invite.wide input,body.letter .card.invite.wide textarea{font-size:16px!important}
+  .pgnav.prev{left:calc(var(--cw)*.09)!important}.pgnav.next{right:calc(var(--cw)*.09)!important}
+  .card.invite.wide .inv.land > .pgnav{top:auto!important;bottom:calc(var(--cw)*.08)!important;transform:none!important}
+  body.letter .solo .inv.land{height:var(--hc)}
+  body.letter .solo .invtext{padding:calc(var(--cw)*.3) 13% calc(var(--cw)*.34)!important}
+  body.letter .solo .invtext .nm.one{font-size:calc(var(--cw)*.075)!important}
+  body.letter .solo .invtext .eb.hd{font-size:max(9px,calc(var(--cw)*.03))!important}
+  body.letter .solo .invtext .mid{font-size:calc(var(--cw)*.04)!important}
+}
+/* ---- send at any moment, or ask for a call ---- */
+.sd-early{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:flex-start;margin-top:18px;padding-top:14px;border-top:1px solid rgba(43,40,38,.12)}
+.sd-early button{font-family:'Belleza','Inter',sans-serif;font-size:11px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;min-height:36px;padding:8px 16px;border-radius:999px;transition:background .3s,color .3s,border-color .3s}
+.sd-early .sd-send{background:#562122;color:#F3E7CF;border:1px solid #562122}
+.sd-early .sd-send:hover{background:#6B2B2C}
+.sd-early .sd-call{background:transparent;color:#562122;border:1px solid rgba(86,33,34,.4)}
+.sd-early .sd-call[aria-pressed="true"]{background:rgba(86,33,34,.08);border-color:#562122}
+.sd-early .sd-callbox{flex-basis:100%;display:none;gap:8px;flex-wrap:wrap;align-items:center}
+.sd-early .sd-callbox.on{display:flex}
+.sd-early .sd-callbox input{flex:1 1 180px;font-size:16px;border:0;border-bottom:1px solid rgba(43,40,38,.4);background:transparent;padding:6px 2px;font-family:'Fraunces',serif}
+.sd-early .sd-msg{flex-basis:100%;margin:0;font-family:'Fraunces',serif;font-style:italic;font-size:14px;color:#7A4C3E}
+.sd-early .sd-msg:empty{display:none}
+</style>
 </head>
 <body>
 <header><a href="/" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:36px;padding:6px 16px;border-bottom:1px solid #C9B6A4;font-family:Inter,sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8E6630;text-decoration:none"><span aria-hidden="true">←</span> Back to Sofre Dayma</a>
@@ -1210,6 +1253,8 @@ function textSummary(j){
   const a = j.answers, L = [];
   L.push('SOFRE DAYMA · YOUR CELEBRATION');
   L.push(coupleName(a));
+  if(j.callRequest && j.callRequest.wanted) L.push('Would like to schedule a call'+(j.callRequest.details ? ': '+j.callRequest.details : ''));
+  if(j.sentEarly) L.push('Sent before the last questions were answered');
   L.push('Recorded '+new Date(j.updatedAt||j.createdAt).toLocaleString('en-GB'));
   const p = packageOf(a); if(p) L.push('Suggested option: '+p);
   L.push('');
@@ -1305,7 +1350,7 @@ function venueText(a){
 async function getDb(){ if(dbTried) return db; dbTried = true; try { db = await claude.use('db'); } catch(e){ db = null; } dbReady = !!db; return db; }
 function persist(){
   if(!S) return;
-  const snap = JSON.parse(JSON.stringify({id:S.id, couple:coupleName(S.answers), status:S.status, createdAt:S.createdAt, updatedAt:new Date().toISOString(), history:S.history, answers:pathAnswers(), package:packageOf(S.answers)}));
+  const snap = JSON.parse(JSON.stringify({id:S.id, couple:coupleName(S.answers), status:S.status, createdAt:S.createdAt, updatedAt:new Date().toISOString(), history:S.history, answers:pathAnswers(), package:packageOf(S.answers), callRequest:S.callRequest||null, sentEarly:!!S.sentEarly}));
   S.updatedAt = snap.updatedAt;
   saveChain = saveChain.then(async () => {
     const d = await getDb();
@@ -2309,7 +2354,56 @@ document.addEventListener('keydown', e => {
 
 render();
 getDb().then(() => watchSaved());
+(function(){
+  var KIND = 'wedding';
+  function hasNames(a){ var c=a.client||{}; var n1=(c.name1||'').trim(), n2=(c.name2||'').trim(); return KIND==='event' ? !!n1 : !!(n1 && n2); }
+  function hasDate(a){ return !!((a.date && a.date.date) || (a.dateIdea && String(a.dateIdea.period||'').trim())); }
+  function sendNow(msg){
+    var a = pathAnswers();
+    if(!hasNames(a) || !hasDate(a)){
+      msg.textContent = KIND==='event'
+        ? 'To send now we need at least your name and a date, or a rough period.'
+        : 'To send now we need at least both your names and a date, or a rough period.';
+      return;
+    }
+    S.sentEarly = true;
+    if(S.history[S.history.length-1] !== 'END') S.history.push('END');
+    S.status = 'sent';
+    view = REDUCED ? 'summary' : 'seal';
+    render(); persist();
+  }
+  function decorate(){
+    var side = document.querySelector('.card.invite.wide .qside');
+    if(!side || side.querySelector('.sd-early') || typeof S==='undefined' || !S) return;
+    var c = S.callRequest || {};
+    var box = document.createElement('div'); box.className = 'sd-early';
+    box.innerHTML = '<button type="button" class="sd-send">Send now</button>'+
+      '<button type="button" class="sd-call" aria-pressed="'+(c.wanted?'true':'false')+'">I’d like to schedule a call</button>'+
+      '<div class="sd-callbox'+(c.wanted?' on':'')+'"><label style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" for="sdCallWhen">Best number and time to call</label>'+
+      '<input id="sdCallWhen" type="text" placeholder="Best number and time to call" autocomplete="tel"></div>'+
+      '<p class="sd-msg" role="status"></p>';
+    side.appendChild(box);
+    var msg = box.querySelector('.sd-msg'), callBtn = box.querySelector('.sd-call'), cb = box.querySelector('.sd-callbox'), inp = box.querySelector('#sdCallWhen');
+    var contact = (S.answers.client && S.answers.client.contact) || '';
+    inp.value = c.details || contact;
+    callBtn.onclick = function(){
+      var on = callBtn.getAttribute('aria-pressed') !== 'true';
+      callBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); cb.classList.toggle('on', on);
+      S.callRequest = on ? {wanted:true, details:inp.value.trim()} : null;
+      msg.textContent = on ? 'Noted. We will call you to talk it through.' : '';
+      if(on) inp.focus();
+      persist();
+    };
+    inp.onchange = function(){ if(S.callRequest){ S.callRequest.details = inp.value.trim(); persist(); } };
+    box.querySelector('.sd-send').onclick = function(){ if(S.callRequest) S.callRequest.details = inp.value.trim(); sendNow(msg); };
+  }
+  new MutationObserver(decorate).observe(document.getElementById('app'), {childList:true, subtree:true});
+  decorate();
 })();
+})();
+
 </script>
+
+
 </body>
 </html>

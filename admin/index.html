@@ -77,8 +77,8 @@ dd{margin:0;font-size:14px;white-space:pre-wrap;word-break:break-word}
       var a = j.answers || {};
       var fields = Object.keys(a).map(function(k){ var s = show(a[k]); return s ? '<dt>'+esc(label(k))+'</dt><dd>'+esc(s)+'</dd>' : ''; }).join('');
       return '<details class="item"><summary><span><span class="tag">'+(j.kind === 'event' ? 'Event' : 'Wedding')+'</span><span class="who">'+esc(j.couple || 'Unnamed')+'</span></span>'+
-        '<span class="meta">'+esc(j.status || '')+' · '+esc(when(j.updatedAt || j.receivedAt))+'</span></summary>'+
-        '<div class="body"><dl>'+(fields || '<dt>Answers</dt><dd>None yet</dd>')+'</dl>'+
+        '<span class="meta">'+(j.callRequest && j.callRequest.wanted ? 'Call requested · ' : '')+esc(j.status || '')+' · '+esc(when(j.updatedAt || j.receivedAt))+'</span></summary>'+
+        '<div class="body"><dl>'+(j.callRequest && j.callRequest.wanted ? '<dt>Call</dt><dd>Would like a call'+(j.callRequest.details ? ': '+esc(j.callRequest.details) : '')+'</dd>' : '')+(j.sentEarly ? '<dt>Sent</dt><dd>Before the last questions</dd>' : '')+(fields || '<dt>Answers</dt><dd>None yet</dd>')+'</dl>'+
         '<div class="actions"><button type="button" class="ghost" data-one="'+data.indexOf(j)+'">Download this letter</button></div></div></details>';
     }).join('');
   }

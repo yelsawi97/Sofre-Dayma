@@ -373,22 +373,50 @@ a[aria-label^="Sofre Dayma, back"] .sd-wordmark em{color:#B08A4A !important}
 <style>
 /* loader: keep the gilded mark off the edge of its box (Safari drew a hairline there) */
 .sd-ld-ink{box-sizing:border-box;padding:3px;background-clip:content-box!important;-webkit-mask-origin:content-box!important;mask-origin:content-box!important;-webkit-mask-clip:content-box!important;mask-clip:content-box!important}
+
 /* phones and tablets: the menu folds into a side drawer */
-.sd-menubtn,.sd-scrim{display:none}
+.sd-menubtn,.sd-scrim,.sd-dr-head,.sd-dr-foot,.sd-navl .sd-rn{display:none}
 @media (max-width:900px){
-  .sd-menubtn{display:flex;position:fixed;z-index:47;right:14px;top:6px;width:44px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:none;border:0;padding:0;cursor:pointer;color:#C89D59}
-  .sd-menubtn i{display:block;width:24px;height:1px;background:currentColor;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
-  .sd-menu-open .sd-menubtn i:nth-child(1){transform:translateY(7px) rotate(45deg)}
-  .sd-menu-open .sd-menubtn i:nth-child(2){opacity:0}
-  .sd-menu-open .sd-menubtn i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  nav.sd-mainnav{position:fixed!important;z-index:46!important;top:0!important;right:0!important;bottom:0;width:min(78vw,320px);height:100dvh;box-sizing:border-box;
-    flex-direction:column!important;flex-wrap:nowrap!important;justify-content:center!important;align-items:flex-start!important;gap:30px!important;padding:90px 40px 60px!important;
-    font-size:13px!important;letter-spacing:.32em!important;background:#140E0A;border-left:1px solid rgba(200,157,89,.25);
-    transform:translateX(102%);visibility:hidden;transition:transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s .55s}
-  nav.sd-mainnav a{color:#E5D9CB!important;text-shadow:none!important}
-  .sd-menu-open nav.sd-mainnav{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
-  .sd-scrim{display:block;position:fixed;inset:0;z-index:45;background:rgba(20,14,10,.45);opacity:0;pointer-events:none;transition:opacity .45s}
+  .sd-menubtn{display:flex;position:fixed;z-index:48;right:12px;top:5px;width:46px;height:46px;align-items:center;justify-content:center;flex-direction:column;gap:7px;background:none;border:0;padding:0;cursor:pointer;color:#C89D59}
+  .sd-menubtn i{display:block;height:1px;background:currentColor;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .3s,width .4s}
+  .sd-menubtn i:nth-child(1){width:26px}.sd-menubtn i:nth-child(2){width:18px;margin-left:8px}
+  .sd-menu-open .sd-menubtn{color:#E2C38F}
+  .sd-menu-open .sd-menubtn i:nth-child(1){transform:translateY(4px) rotate(45deg);width:24px}
+  .sd-menu-open .sd-menubtn i:nth-child(2){transform:translateY(-4px) rotate(-45deg);width:24px;margin-left:0}
+  nav.sd-mainnav{position:fixed!important;z-index:47!important;inset:0 0 0 auto!important;width:min(86vw,380px);height:100dvh;box-sizing:border-box;
+    display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:stretch!important;gap:0!important;
+    padding:22px 34px calc(28px + env(safe-area-inset-bottom))!important;overflow-y:auto;
+    background:radial-gradient(120% 60% at 100% 0%,rgba(200,157,89,.10),transparent 60%),linear-gradient(180deg,#1B130E,#0F0A07);
+    border-left:1px solid rgba(200,157,89,.28);box-shadow:-30px 0 80px -20px rgba(0,0,0,.6);
+    font-size:inherit!important;letter-spacing:normal!important;text-transform:none!important;
+    transform:translateX(104%);visibility:hidden;transition:transform .7s cubic-bezier(.2,.75,.15,1),visibility 0s .7s}
+  .sd-menu-open nav.sd-mainnav{transform:none;visibility:visible;transition:transform .7s cubic-bezier(.2,.75,.15,1)}
+  .sd-dr-head{display:flex;align-items:center;gap:12px;padding:4px 0 26px;margin-bottom:10px;border-bottom:1px solid rgba(200,157,89,.22)}
+  .sd-dr-head .sd-logo{width:30px;height:32px;color:#C89D59!important}
+  .sd-dr-head b{font-family:'Fraunces',serif;font-weight:300;font-size:21px;color:#E5D9CB;letter-spacing:-.01em}
+  .sd-dr-head b em{font-style:italic;color:#C89D59}
+  nav.sd-mainnav a.sd-navl{display:flex!important;align-items:baseline;gap:18px;padding:20px 0 18px;border-bottom:1px solid rgba(200,157,89,.14);
+    font-family:'Fraunces',serif!important;font-weight:300!important;font-size:30px!important;line-height:1.1;letter-spacing:-.01em!important;text-transform:none!important;
+    color:#E5D9CB!important;text-decoration:none;text-shadow:none!important;
+    opacity:0;transform:translateX(26px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.75,.15,1),color .3s,padding .4s}
+  nav.sd-mainnav a.sd-navl .sd-rn{display:inline-block;min-width:26px;font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.3em;color:#A8895A;transform:translateY(-6px)}
+  nav.sd-mainnav a.sd-navl:hover,nav.sd-mainnav a.sd-navl:focus-visible{color:#E2C38F!important;font-style:italic;padding-left:6px;outline:none}
+  .sd-menu-open nav.sd-mainnav a.sd-navl{opacity:1;transform:none}
+  .sd-menu-open nav.sd-mainnav a.sd-navl:nth-of-type(1){transition-delay:.18s}
+  .sd-menu-open nav.sd-mainnav a.sd-navl:nth-of-type(2){transition-delay:.24s}
+  .sd-menu-open nav.sd-mainnav a.sd-navl:nth-of-type(3){transition-delay:.30s}
+  .sd-menu-open nav.sd-mainnav a.sd-navl:nth-of-type(4){transition-delay:.36s}
+  .sd-menu-open nav.sd-mainnav a.sd-navl:nth-of-type(5){transition-delay:.42s}
+  .sd-dr-foot{display:flex;flex-direction:column;gap:14px;margin-top:auto;padding-top:30px;opacity:0;transition:opacity .8s .5s}
+  .sd-menu-open .sd-dr-foot{opacity:1}
+  .sd-dr-foot .sd-dr-plan{display:flex;gap:10px}
+  .sd-dr-foot .sd-dr-plan a{flex:1;text-align:center;padding:13px 10px;border:1px solid rgba(200,157,89,.45);border-radius:999px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;white-space:nowrap;color:#E5D9CB!important;text-decoration:none}
+  .sd-dr-foot .sd-dr-plan a.wine{background:#562122;border-color:rgba(226,195,143,.35)}
+  .sd-dr-foot p{margin:6px 0 0;display:flex;gap:20px;font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.32em;text-transform:uppercase}
+  .sd-dr-foot p a{color:#A8895A!important;text-decoration:none}
+  .sd-scrim{display:block;position:fixed;inset:0;z-index:46;background:rgba(15,10,7,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .6s}
   .sd-menu-open .sd-scrim{opacity:1;pointer-events:auto}
+  .sd-menu-open,.sd-menu-open body{overflow:hidden}
 }
 </style>
 <style>[data-dc-if]{display:contents}[data-dc-if].dc-off{display:none !important}</style>
@@ -427,11 +455,13 @@ a[aria-label^="Sofre Dayma, back"] .sd-wordmark em{color:#B08A4A !important}
   <button class="sd-menubtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sd-mainnav"><i></i><i></i><i></i></button>
   <div class="sd-scrim" aria-hidden="true"></div>
   <nav id="sd-mainnav" class="sd-mainnav" aria-label="Main" style="position: fixed; z-index: 40; right: 34px; top: 8px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 34px; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase">
-    <a class="sd-navl" href="/about/">About us</a>
-    <a class="sd-navl" href="#events">Our events</a>
-    <a class="sd-navl" href="#paths">Catering</a>
-    <a class="sd-navl" href="#portfolio">Portfolio</a>
-    <a class="sd-navl" href="#contact">Contact us</a>
+    <div class="sd-dr-head" aria-hidden="true"><span class="sd-logo"></span><b>Sofre <em>Dayma</em></b></div>
+    <a class="sd-navl" href="/about/"><span class="sd-rn" aria-hidden="true">I</span>About us</a>
+    <a class="sd-navl" href="#events"><span class="sd-rn" aria-hidden="true">II</span>Our events</a>
+    <a class="sd-navl" href="#paths"><span class="sd-rn" aria-hidden="true">III</span>Catering</a>
+    <a class="sd-navl" href="#portfolio"><span class="sd-rn" aria-hidden="true">IV</span>Portfolio</a>
+    <a class="sd-navl" href="#contact"><span class="sd-rn" aria-hidden="true">V</span>Contact us</a>
+    <div class="sd-dr-foot"><div class="sd-dr-plan"><a href="/plan-your-day/">Plan your day</a><a class="wine" href="/plan-your-event/">Plan your event</a></div><p><a href="https://www.instagram.com/sofre.dayma/" target="_blank" rel="noopener">Instagram</a><a href="mailto:sofredayma@gmail.com">Email</a></p></div>
   </nav>
   <div aria-hidden="true" style="position: fixed; z-index: 35; right: 30px; top: 50%; translate: 0 -50%; width: 1px; height: 180px; background: rgba(200,157,89,0.3)">
     <div data-dc-ref="setBar" style="position: absolute; inset: 0; background: #C89D59; transform-origin: top; transform: scaleY(0)"></div>

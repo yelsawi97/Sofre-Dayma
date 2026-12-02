@@ -817,6 +817,10 @@ window.claude={use:function(){return Promise.resolve(db);}};})();
 <link rel="icon" type="image/png" href="/favicon.png">
 
 <style id="sd-mobile">
+/* tall letters on phones: the same wide paper turned upright, so the vines stay at the edges */
+.ivbg.turned{overflow:visible}
+.ivbg.turned > svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);transform-origin:50% 50%}
+
 /* ---- iPhone: the letter stands upright ---- */
 @media (max-width:700px) and (orientation:portrait){
   body.letter{--cw:calc(100vw - 32px);--hc:calc(var(--cw) * 1.62)}
@@ -841,7 +845,7 @@ window.claude={use:function(){return Promise.resolve(db);}};})();
   .card.invite.wide .inv.land > .pgnav{top:auto!important;bottom:calc(var(--cw)*.08)!important;transform:none!important}
   body.letter .solo .inv.land{height:var(--hc)}
   body.letter .solo .invtext{padding:calc(var(--cw)*.3) 13% calc(var(--cw)*.34)!important}
-  body.letter .solo .invtext .nm.one{font-size:calc(var(--cw)*.075)!important}
+  body.letter .solo .invtext .nm.one{font-size:calc(var(--cw)*.052)!important;white-space:normal!important;line-height:1.25!important}
   body.letter .solo .invtext .eb.hd{font-size:max(9px,calc(var(--cw)*.03))!important}
   body.letter .solo .invtext .mid{font-size:calc(var(--cw)*.04)!important}
 }
@@ -1896,7 +1900,7 @@ function waxSealOutline(){ return '<svg viewBox="0 0 200 200" fill="none" stroke
 
 // Plan the Day draws with the Motif Toolkit engine
 const INV = { mount(el){ const draw=()=>{ const W=el.clientWidth, H=el.clientHeight; if(!W||!H) return; const k=W+'x'+H; if(el._k===k) return; el._k=k;
-    let bg=el.querySelector(':scope > .ivbg'); if(!bg){ bg=document.createElement('div'); bg.className='ivbg'; el.prepend(bg); } bg.innerHTML=window.Motif.card(W,H,{variant:12,small:.66,cut:'plaque',frame:false}); };
+    let bg=el.querySelector(':scope > .ivbg'); if(!bg){ bg=document.createElement('div'); bg.className='ivbg'; el.prepend(bg); } const tall=H>W*1.05; bg.innerHTML=window.Motif.card(tall?H:W,tall?W:H,{variant:12,small:.66,cut:'plaque',frame:false}); bg.classList.toggle('turned',tall); if(tall){ const sv=bg.firstElementChild; if(sv){ sv.style.width=H+'px'; sv.style.height=W+'px'; } } };
   draw(); if(window.ResizeObserver) new ResizeObserver(draw).observe(el); } };
 
 // ================= Invitation toolkit =================

@@ -821,6 +821,17 @@ window.claude={use:function(){return Promise.resolve(db);}};})();
 .ivbg.turned{overflow:visible}
 .ivbg.turned > svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);transform-origin:50% 50%}
 
+
+/* header stays at the top of the page and never floats over the letter */
+header{position:relative!important;top:auto!important}
+@media (max-width:700px){
+  header .bar{flex-wrap:nowrap!important;padding:12px 16px!important;gap:10px!important}
+  header .brand{flex-wrap:nowrap!important;gap:10px!important;min-width:0}
+  header .brand .name{font-size:21px!important;white-space:nowrap}
+  header .brand .ar{font-size:16px!important;white-space:nowrap}
+  header .brand .pill{display:none!important}
+  header .nav .btn{font-size:9.5px!important;letter-spacing:.16em!important;padding:9px 14px!important;white-space:nowrap;min-height:0}
+}
 /* ---- iPhone: the letter stands upright ----
    The wide letter is turned on its side. Every size in the letter is measured from its short side (--hc),
    so on a phone the short side is the screen width and the long side runs down the page. */

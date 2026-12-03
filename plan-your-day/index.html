@@ -833,7 +833,7 @@ header{position:relative!important;top:auto!important}
 /* ---- iPhone: the letter stands upright ----
    The wide letter is turned on its side. Every size in the letter is measured from its short side (--hc),
    so on a phone the short side is the screen width and the long side runs down the page. */
-@media (max-width:700px) and (orientation:portrait){
+@media (max-width:700px) and (orientation:portrait) and (hover:none) and (pointer:coarse){
   body.letter{--cw:calc(100vw - 32px);--hc:calc(var(--cw) * 1.62);--tall:calc(var(--cw) * 1.74)}
   body.letter main{padding:14px 16px 40px!important}
   body.letter .card.invite.wide .inv.land,body.letter .solo .inv.land{height:var(--tall)!important;width:var(--cw)!important}

@@ -1387,7 +1387,7 @@ function venueText(a){
 async function getDb(){ if(dbTried) return db; dbTried = true; try { db = await claude.use('db'); } catch(e){ db = null; } dbReady = !!db; return db; }
 function persist(){
   if(!S) return;
-  const snap = JSON.parse(JSON.stringify({id:S.id, couple:coupleName(S.answers), status:S.status, createdAt:S.createdAt, updatedAt:new Date().toISOString(), history:S.history, answers:pathAnswers(), package:packageOf(S.answers), callRequest:S.callRequest||null, sentEarly:!!S.sentEarly}));
+  const snap = JSON.parse(JSON.stringify({id:S.id, couple:coupleName(S.answers), status:S.status, createdAt:S.createdAt, updatedAt:new Date().toISOString(), history:S.history, answers:pathAnswers(), package:packageOf(S.answers), callRequest:S.callRequest||null, sentEarly:!!S.sentEarly, summary:(S.status==='sent'?textSummary(S):null)}));
   S.updatedAt = snap.updatedAt;
   saveChain = saveChain.then(async () => {
     const d = await getDb();

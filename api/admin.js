@@ -11,6 +11,7 @@ export async function GET(request) {
   do {
     const page = await list({ prefix: 'journeys/', cursor, limit: 1000 });
     for (const blob of page.blobs) {
+      if (!blob.pathname.endsWith('.json')) continue;
       const r = await get(blob.pathname, { access: 'private' });
       if (r && r.statusCode === 200) {
         try { out.push(JSON.parse(await new Response(r.stream).text())); } catch {}
